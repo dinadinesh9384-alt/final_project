@@ -1,0 +1,326 @@
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELECTRON | Sign Up</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100vh;
+      background: #f8f9fa;
+      border-right: 1px solid #e0e0e0;
+      padding-top: 30px;
+      position: fixed;
+      width: 250px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: #333;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      transform: scale(1.02);
+    }
+
+    /* Main content moves next to sidebar */
+    .main {
+      margin-left: 260px;
+      height: 93vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .signup-card {
+        margin-top: 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  padding: 40px;          /* slightly more padding */
+  width: 500px;            /* increased width from 400px */
+  max-width: 90%;          /* responsive for smaller screens */
+  position: relative;
+  animation: fadeIn 1s ease-in-out;
+}
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .signup-title {
+      font-weight: 800;
+      text-align: center;
+      color: #00c6ff;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .form-control, .form-select {
+      border-radius: 10px;
+      padding: 10px 15px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #00c6ff;
+      box-shadow: 0 0 10px #00c6ff;
+    }
+
+
+    .btn-signup {
+      background: linear-gradient(90deg, #ff7e5f, #feb47b); /* New orange gradient */
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 0;
+      font-weight: 600;
+      font-size: 20px;  /* Slightly bigger text */
+      width: 100%;      /* Wider than before */
+      max-width: 450px; /* Prevent overflow */
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: block;
+      margin: 0 auto;   /* Center horizontally */
+    }
+
+    .btn-signup:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 126, 95, 0.7);
+    }
+
+
+
+    
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: yellow;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: confetti-fall 1s ease-out forwards;
+    }
+
+    @keyframes confetti-fall {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-60px) scale(2); }
+    }
+
+    .signin-text {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .signin-text a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .signin-text a:hover {
+      text-decoration: underline;
+      color: #00c6ff;
+    }
+
+    #role_id {
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-weight: 500;
+      color: #007bff;
+      background-color: #e7f1ff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4 class="text-center fw-bold mb-4 text-primary">ELECTRON</h4>
+    <a href="/">Home</a>
+    <a href="/admin_dashboard">Dashboard</a>
+    <a href="/user_management">User Management</a>
+    <a href="/product_management">Product Management</a>
+    <a href="/admin_orders">Orders</a>
+    <a href="/ticket">Tickets</a>
+    <hr>
+    <a href="/add_staff">Add Staff</a>
+    <a href="/logout" class="text-danger">Logout</a>
+  </div>
+
+  <!-- Main signup card -->
+  <div class="main">
+    <div class="signup-card">
+      
+      <form id="signupForm" method="POST" action="/inser_staff_details">
+          {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="user_name" id="name_id" class="form-control" placeholder="Enter clint's full name" onblur="click_name()" required>
+          <p id="msg"></p>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="text" name="user_email" id="email_id" class="form-control" placeholder="Enter clint's email" onblur="click_email()" required>
+          <p id="email_msg"></p>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="text" name="user_number" id="number_id" class="form-control" placeholder="Enter clint's phone number" onblur="click_number()" required>
+          <p id="num_msg"></p>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="text" name="user_password" id="password_id" class="form-control" placeholder="Create clint's password" onkeyup="click_password()" required>
+          <p id="password_msg"></p>
+        </div>
+
+        <!-- <div class="mb-3">
+          <label class="form-label">Role</label>
+          <select name="role" id="role_id" class="form-select" onchange="click_role()">
+            <option value="client" >Client</option>
+            <option value="support" selected>Support</option>
+          </select>
+          <p id="role_msg"></p>
+        </div> -->
+        <input type="text" name="role" id="role_id" hidden>
+        
+
+        <button type="submit" class="btn-signup">Add Staff</button>
+
+       
+      </form>
+    </div>
+  </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+document.getElementById('role_id').value = 'support';
+
+function click_name(){
+    var a = document.getElementById("name_id").value;
+    var b = document.getElementById("msg");
+    if(!a){
+        b.innerText = "❌ Please enter a valid name";
+        b.style.color = "red";
+    } else if(!/^[A-Za-z ]+$/.test(a)){
+        b.innerText = "⚠️ Only letters and spaces allowed";
+        b.style.color = "orange";
+    } else {
+        b.innerText = "✅ Success..!";
+        b.style.color = "green";
+    }
+}
+
+function click_password(){
+    var a = document.getElementById("password_id").value;
+    var b = document.getElementById("password_msg");
+    const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@!#$%^&*]).{8,}$/;
+    if(!a){
+        b.innerHTML = "⚠️ Please enter a password.";
+        b.style.color = "orange";
+    } else if(strongRegex.test(a)){
+        b.style.color = "#00ff99";
+        b.innerHTML = "✅ Strong Password!";
+    } else {
+        b.style.color = "#ff4444";
+        b.innerHTML = "❌ Weak Password! Use 8+ chars, upper, lower, number, and special symbol.";
+    }
+}
+
+function click_email() {
+    var email = $("#email_id").val();
+    var msg = $("#email_msg");
+    var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!email){
+        msg.text("❌ Please enter your email").css("color","red");
+    } else if(!pattern.test(email)){
+        msg.text("⚠️ Enter a valid email").css("color","orange");
+    } else {
+        $.ajax({
+            url: "/check_email/",
+            method: "POST",
+            data: { email: email, csrfmiddlewaretoken: '{{ csrf_token }}' },
+            success: function(response){
+                if(response.exists){
+                    msg.text("❌ Email already taken!").css("color","red");
+                } else {
+                    msg.text("✅ success..!").css("color","green");
+                }
+            }
+        });
+    }
+}
+
+function click_number(){
+    var a = document.getElementById("number_id").value;
+    var b = document.getElementById("num_msg");
+    if(isNaN(a) || !a){
+        b.innerText = "❌ Please enter a valid number";
+        b.style.color = "red";
+    } else {
+        b.innerText = "✅ Success..!";
+        b.style.color = "green";
+    }
+}
+
+// function click_role(){
+//     var role = $("#role_id").val();
+//     var msg = $("#role_msg");
+//     if(!role){
+//         msg.text("❌ Please select a role").css("color","red");
+//     } else {
+//         msg.text("✅ Role selected").css("color","green");
+//     }
+// }
+
+// Confetti effect
+const btnSignup = document.querySelector('.btn-signup');
+btnSignup.addEventListener('click', (e) => {
+    const btn = e.target;
+    for (let i=0; i<10; i++){
+        const confetti = document.createElement('span');
+        confetti.classList.add('confetti');
+        confetti.style.left = `${Math.random() * btn.offsetWidth}px`;
+        confetti.style.top = `${Math.random() * btn.offsetHeight}px`;
+        confetti.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        btn.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),1000);
+    }
+});
+</script>
+
+</body>
+</html>
+{% endblock %}
